@@ -1,12 +1,12 @@
 # Fire Tool Menu <img src="www/FireToolMenu_logo1_readme.png" align="right" alt="Fire tool menu logo" width="150" />
 
-This GitHub repository contains necessary code and materials for the [FireToolMenu] app. The app is a product of the [manuscript that is currently in review, will be updated when available] 
+This GitHub repository contains necessary code and materials for the [FireToolMenu] app. The app is a product of a manuscript that is currently in review, this will be updated when available.  
 
 
 > [!NOTE]
 > * Funding was provided by the Northwest Climate Adaptation Science Center (NW CASC) (grant and cooperative agreement number UWSC14074), administered by the US Geological Surve and by the USDA NIFA McIntire Stennis project (1019284)
 > * The conclusions and views presented in this work are those of the authors and should not be interpreted as representative of the views or policies of USGS, nor should any commercial products mentioned in the text be misinterpreted as being endorsed by USGS, USDA, or NWCASC.
-> * For more details about the project, please refer the manuscript in [DOI URL HERE](PATH/TO/DOI)
+> * For more details about the project, please contact the PIs of this project (Drs. Meddens and Steen-Adams, WSU).
 
 <!-- App details and instructions -->
 ## Running the shiny app

@@ -1,8 +1,8 @@
 #############################################################################################################################################
-# Script Name:  App.R
+# Script Name:  app.r
 # Description:  Select post-fire management tools
 # Author:       Arjan Meddens (& NW CASC project group)
-# Date:         Jun 2026
+# Date:         Nov 2026
 # R-version: 4.5-arm64 (on Mac)
 # Note:		Note that the CSV file has comma's in the citations and Excel sometime reads these as delim. 
 # Note:		https://shiny.posit.co/r/gallery/
@@ -16,26 +16,26 @@
 #
 #############################################################################################################################################
 # LOAD PACKAGES
-#- Note that packages our pre-loaded through the manifest file (AM:26-8-18)
-#options(repos = c(CRAN = "https://cloud.r-project.org/"))
+options(repos = c(CRAN = "https://cloud.r-project.org/"))
 #remotes::install_github("dreamRs/shinyWidgets",force = TRUE)
 #install.packages("shiny",repos = c(CRAN = "https://cloud.r-project.org/"))
 #install.packages("shinyWidgets")
-#library(shinydashboard)
-library(shinyWidgets)
-#library(shiny)
+# library(shinydashboard)
+# library(shinyWidgets)
+# library(shiny)
 
 #require(shinydashboard)
 
 # Define list of required packages:
-#list_of_packages <- c("shinydashboard", "shinyWidgets", "shiny", "htmltools", "DT", "zip")
+list_of_packages <- c("shinydashboard", "shinyWidgets", "shiny", "htmltools", "DT", "zip")
 # Check for packages and install if needed:
-#new.packages <- list_of_packages[!(list_of_packages %in% installed.packages()[,"Package"])]
-#if(length(new.packages) > 0) install.packages(new.packages,repos = "https://cran.rstudio.com/")
+new.packages <- list_of_packages[!(list_of_packages %in% installed.packages()[,"Package"])]
+if(length(new.packages) > 0) install.packages(new.packages,repos = "https://cran.rstudio.com/")
 
 # load all packages
-#vapply(list_of_packages, library, logical(1L),
-#       character.only = TRUE, logical.return = TRUE)
+vapply(list_of_packages, library, logical(1L),
+       character.only = TRUE, logical.return = TRUE)
+
 
 # Helper function to iterate line breaks (`br()`) of "n" times
 linebreaks <- function(n){htmltools::HTML(strrep(htmltools::tags$br(), n))}
@@ -59,7 +59,9 @@ head(table_dst)
 # Shiny App code
 ui <- shinydashboard::dashboardPage(
   
-  shinydashboard::dashboardHeader(title = "FireToolMenu"),
+  shinydashboard::dashboardHeader(title = div(
+    span("FireToolMenu", style = "font-size: 18px; font-weight: bold;"),
+    span("v.1.0 (BETA)", style = "font-size: 12px;"))),
 
 
 
@@ -133,7 +135,7 @@ ui <- shinydashboard::dashboardPage(
               htmltools::p("Here we provide a framework (a Decision Support Compass) and a Menu of Post-Fire Tools (FireToolMenu) to assist managers in navigating Decision Support Tools (DST) complexity, and to identify appropriate decision support tools for postfire management. We reviewed DST for postfire management, generated through an iterative, bottom-up, manager-engaged method. We categorized the tools according to the:",style = "font-family: 'arial'; font-si24pt",htmltools::tags$br(),width=12),
 
               htmltools::div(
-                htmltools::p("(a)	Decision phase: 1: Emergency Stabilization, 2: Rehabilitation, 3: Restoration and Adaptation.",style = "font-family: 'arial'; font-si24pt",htmltools::tags$br(),width=12),
+                htmltools::p("(a)	Decision Phase: 1: Emergency Stabilization, 2: Rehabilitation, 3: Restoration and Adaptation.",style = "font-family: 'arial'; font-si24pt",htmltools::tags$br(),width=12),
                 htmltools::p("(b)	Decision Step, including 1: Assess, 2: Engage, 3: Plan, 4: Implement, 5: Monitor & Evaluate, 6: All.",style = "font-family: 'arial'; font-si48pt",htmltools::tags$br(),width=12),
                 htmltools::p("(c)	Decision Task: available decision support tool(s).",style = "font-family: 'arial'; font-si48pt",htmltools::tags$br(),width=12), style='margin-left: 20px'),
 
@@ -209,7 +211,7 @@ ui <- shinydashboard::dashboardPage(
           shiny::fluidRow(
             shiny::column(width=9,
               shiny::titlePanel(htmltools::tags$strong("FireToolMenu: Tool selector")), 
-              htmltools::p("Explore various tools by using the drop down menus below. Select your Desicion Phase and Desicion Step narrow down the eventual tools you might be interested in. When you select the tool, you can inspect the output to learn more about the tool. You can use the compass on the right to guide to the appropriate tool.", style = "font-family: 'arial'; font-si24pt; display: flex; justify-content: center; align-items: center; height: 20vh;")
+              htmltools::p("Explore various tools by using the drop down menus below. Select your Desicion Phase and Desicion Step to narrow down the eventual tools you might be interested in. When you select the tool, you can inspect the output to learn more about the tool. You can use the compass on the right to guide to the appropriate tool.", style = "font-family: 'arial'; font-si24pt; display: flex; justify-content: center; align-items: center; height: 20vh;")
             ),
             
             shiny::column(width=3,
@@ -223,7 +225,7 @@ ui <- shinydashboard::dashboardPage(
               style = "font-family: 'arial'; font-size: 18pt;",
               shiny::fluidRow(
                 shiny::column(width=3,
-                  shinyWidgets::pickerInput("dropdown1", h3("Phase (Select your descision phase):"), choices = phase, multiple = T), #-- PHASE --#
+                  pickerInput("dropdown1", h3("Phase (Select your descision phase):"), choices = phase, multiple = T), #-- PHASE --#
                   htmltools::p(linebreaks(3))),
                 shiny::column(width=3,
                   uiOutput("dropdown2"), #-- STEP --#
@@ -282,7 +284,7 @@ ui <- shinydashboard::dashboardPage(
             shiny::column(width = 7, 
               shinydashboard::box(
                   htmltools::p("Compass/Menu of Tools manuscript:"),
-                  htmltools::div(htmltools::p("Steen-Adams, A.T. Stahl, J.V. Celebrezze, R. Andrus, M. Franz, A.J.H. Meddens (in prep). A compass for public lands managers to navigate postfire management tools: accommodating a prospective transition toward climate adaptation, in preparation for Fire Ecology.", htmltools::tags$a(href="DOI/URL/HERE", "DOI/URL/HERE", target="_blank")), style="margin-left: 40px"),
+                  htmltools::div(htmltools::p("Citation forthcoming, pending completion of peer review", htmltools::tags$a(href="", target="_blank")), style="margin-left: 40px"),
                   htmltools::p(linebreaks(1)),
 
                   htmltools::p("Research article on tree establishment in the Blue Mountains (Andrus et. al. 2023):"),
@@ -370,8 +372,7 @@ ui <- shinydashboard::dashboardPage(
               shinydashboard::box(solidHeader = TRUE,
                         collapsible = TRUE,
                         title = htmltools::div(class = 'box-title', htmltools::p('Acknowledgements')),
-                        linebreaks(2),
-                        htmltools::p(tags$i("We thank the many natural resource professionals, along with community-based organization members and scientists, who provided valueable feedback to this website. Organizations include: Malheur National Forest; Umatilla National Forest; Washington Dept of Natural Resources; Blue Mountains Forest Partners, Wallowa Resources; Sustainable Northwest. ")),style = "font-family: 'arial'; font-si24pt",htmltools::tags$br(),width=12)
+                        htmltools::p("We thank the managers, along with community-based organization members and scientists, who contributed to this study. Collaborators include: Malheur National Forest, Umatilla National Forest, Washington Dept of Natural Resources, Oregon Department of Forestry, Sustainable Northwest, Blue Mountains Forest Partners, Northern Blues Restoration Partnership, and Wallowa Resources. Funding was provided by the Northwest Climate Adaptation Science Center (NW CASC) (grant and cooperative agreement number UWSC14074), administered by the US Geological Survey. The conclusions and views presented in this work are those of the authors and should not be interpreted as representative of the views or policies of USGS, nor should any commercial products mentioned in the text be misinterpreted as being endorsed by USGS or NWCASC. The research was also funded by the USDA NIFA McIntire Stennis project (1019284)."),style = "font-family: 'arial'; font-si24pt",htmltools::tags$br(),width=12)
             )
         
           ) # FLUIDROW
@@ -469,17 +470,20 @@ server <- function(input, output, session) {
         position: relative;
         padding-bottom: 60%; /* Aspect ratio: adjust as needed (e.g., 56.25% for 16:9) */
         height: 0;
+        width: 100%;
+        height: 600px; /* Fixed height or JS-calculated height works better with scale */
         overflow: hidden;
-        max-width: 100%;
       }
 
       .embed-container iframe {
         position: absolute;
         top: 0;
         left: 0;
-        width: 100%;
-        height: 100%;
+        width: 142.8%;       /* 100% / 0.7 scale */
+        height: 142.8%;
         border: 0;
+        transform: scale(0.7);
+        transform-origin: 0 0;
       }
 
 
@@ -535,6 +539,7 @@ server <- function(input, output, session) {
         gap: 20px;                  /* space between logos */
         padding: 10px;              /* padding inside the banner */
         width: 100%;
+        min-width: 0;
         box-sizing: border-box;     /* include padding in width */
       }
 
@@ -660,13 +665,13 @@ server <- function(input, output, session) {
   
   ## Reactive Dropdown 2 # STEP 
   output$dropdown2 <- renderUI({
-    shinyWidgets::pickerInput("dropdown2", h3("Step (Select your descision Step):"), choices = values.func2(), multiple = T, options = shinyWidgets::pickerOptions(
+    pickerInput("dropdown2", h3("Step (Select your descision Step):"), choices = values.func2(), multiple = T, options = pickerOptions(
     actionsBox = TRUE,title = "Please select a Descision Step"))
   })
      
   ## Reactive Dropdown 3 # TOOL
   output$dropdown3 <- renderUI({
-    shinyWidgets::pickerInput("dropdown3", h3("Tool (select tool for more Information):"), choices = values.func3(), multiple = T, options = shinyWidgets::pickerOptions(
+    pickerInput("dropdown3", h3("Tool (select tool for more Information):"), choices = values.func3(), multiple = T, options = pickerOptions(
     actionsBox = TRUE,title = "Please select a Tool"))
   })
 

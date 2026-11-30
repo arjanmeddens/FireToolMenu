@@ -1,7 +1,6 @@
 # Fire Tool Menu <img src="www/FireToolMenu_logo1_readme.png" align="right" alt="Fire tool menu logo" width="150" />
 
-This GitHub repository contains necessary code and materials for the [Fire Tool Menu](URL/TO/APP) app. The app is a product of the [manuscript](URL/TO/MANUSCRIPT) titled:
-### *"    A compass and FireToolMenu for public lands managers to select and coordinate post-fire recovery tools suited to institutional constraints."*
+This GitHub repository contains necessary code and materials for the [FireToolMenu] app. The app is a product of the [manuscript that is currently in review, will be updated when available] 
 
 
 > [!NOTE]

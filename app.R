@@ -219,7 +219,7 @@ ui <- shinydashboard::dashboardPage(
                            htmltools::tags$br(),htmltools::tags$br(),
                            "Note that some of the tools have two possible applications and can appear twice in the results, indicated by '(second application)' after the tool name in the output.", 
                            htmltools::tags$br(),htmltools::tags$br(),
-                           "There are 76 unique tools and 28 tools have a secondairy application (updated: Dec 2026).",
+                           "There are 76 unique tools and 28 tools have a secondary application (updated: Dec 2026).",
                            style = "font-family: Arial; font-size: 13pt; display: flex; justify-content: center; align-items: center; min-height: 20vh;")
             ),
             

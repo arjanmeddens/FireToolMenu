@@ -29,7 +29,7 @@ This GitHub repository contains necessary code and materials for the [FireToolMe
         # server <- shinyServer(function(input, output, session) { 
         server <- function(input, output, session) {...}
     ```
-* The core organization of the data and classification of the tools (from which the logic of the app is generated) is from the `DST_table_v7.csv` file.
+* The core organization of the data and classification of the tools (from which the logic of the app is generated) is from the `DST_table_v8.csv` file.
 
 <hr>
 <!-- Institution logos -->

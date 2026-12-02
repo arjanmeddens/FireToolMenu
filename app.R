@@ -130,24 +130,24 @@ ui <- shinydashboard::dashboardPage(
             shiny::column(width=12,
               shinydashboard::box(title = htmltools::div(class = 'box-title', htmltools::p('Overview')),
 
-              htmltools::p("In western U.S. forests, the increasing frequency of large, severe wildfires in combination with climate stressors are contributing to projected limitations on reforestation success. Consequent outcomes include vulnerability to a shift from forest to non-forest landcover, a loss in ecosystem resilience, and threats to ecosystem services. The pre-fire forest may not return. In response to the need for improved decision support, an abundance of new decision support tools have recently become available.",style = "font-family: 'arial'; font-si24pt",htmltools::tags$br(),width=12),
+              htmltools::p("In western U.S. forests, the increasing frequency of large, severe wildfires in combination with climate stressors are contributing to projected limitations on reforestation success. Consequent outcomes include vulnerability to a shift from forest to non-forest landcover, a loss in ecosystem resilience, and threats to ecosystem services. The pre-fire forest may not return. In response to the need for improved decision support, an abundance of new decision support tools have recently become available.",style = "font-family: 'arial'; font-size: 13pt",htmltools::tags$br(),width=12),
 
-              htmltools::p("Here we provide a framework (a Decision Support Compass) and a Menu of Post-Fire Tools (FireToolMenu) to assist managers in navigating Decision Support Tools (DST) complexity, and to identify appropriate decision support tools for postfire management. We reviewed DST for postfire management, generated through an iterative, bottom-up, manager-engaged method. We categorized the tools according to the:",style = "font-family: 'arial'; font-si24pt",htmltools::tags$br(),width=12),
+              htmltools::p("Here we provide a framework (a Decision Support Compass) and a Menu of Post-Fire Tools (FireToolMenu) to assist managers in navigating Decision Support Tools (DST) complexity, and to identify appropriate decision support tools for postfire management. We reviewed DST for postfire management, generated through an iterative, bottom-up, manager-engaged method. We categorized the tools according to the:",style = "font-family: 'arial'; font-size: 13pt",htmltools::tags$br(),width=12),
 
               htmltools::div(
-                htmltools::p("(a)	Decision Phase: 1: Emergency Stabilization, 2: Rehabilitation, 3: Restoration and Adaptation.",style = "font-family: 'arial'; font-si24pt",htmltools::tags$br(),width=12),
-                htmltools::p("(b)	Decision Step, including 1: Assess, 2: Engage, 3: Plan, 4: Implement, 5: Monitor & Evaluate, 6: All.",style = "font-family: 'arial'; font-si48pt",htmltools::tags$br(),width=12),
-                htmltools::p("(c)	Decision Task: available decision support tool(s).",style = "font-family: 'arial'; font-si48pt",htmltools::tags$br(),width=12), style='margin-left: 20px'),
+                htmltools::p("(a)	Decision Phase: 1: Emergency Stabilization, 2: Rehabilitation, 3: Restoration and Adaptation.",style = "font-family: 'arial'; font-size: 13pt",htmltools::tags$br(),width=12),
+                htmltools::p("(b)	Decision Step, including 1: Assess, 2: Engage, 3: Plan, 4: Implement, 5: Monitor & Evaluate, 6: All.",style = "font-family: 'arial'; font-size: 13pt",htmltools::tags$br(),width=12),
+                htmltools::p("(c)	Decision Task: available decision support tool(s).",style = "font-family: 'arial'; font-size: 13pt",htmltools::tags$br(),width=12), style='margin-left: 20px'),
 
-              htmltools::p("This compass can inform resource managers about the availability of diverse types of decision support tools and orient resource managers to the use of available tools. Specifically, it can support users in identifying tools for the series of steps of an adaptive management process.",style = "font-family: 'arial'; font-si24pt",htmltools::tags$br(), width=12),
+              htmltools::p("This compass can inform resource managers about the availability of diverse types of decision support tools and orient resource managers to the use of available tools. Specifically, it can support users in identifying tools for the series of steps of an adaptive management process.",style = "font-family: 'arial'; font-size: 13pt",htmltools::tags$br(), width=12),
               width=12)),
 
             shiny::column(width=12,
               shinydashboard::box(title = htmltools::div(class = 'box-title', htmltools::p('Definitions')),
-                htmltools::p("Phase = The discrete periods of rehabilitation after wildfire (1:-Emergency Stabilization Phase, 2:-Rehabilitation Phase, 3:-Restoration and Adaptation Phase",style = "font-family: 'arial'; font-si48pt",htmltools::tags$br()), 
-                htmltools::p("Step = Post-fire decision-making processes/goals (6 steps: 1: Assess, 2: Engage, 3: Plan, 4: Implement, 5: Monitor & Evaluate, 6: All)",style = "font-family: 'arial'; font-si48pt",htmltools::tags$br()),
-                htmltools::p("Tasks = Specific activities of postfire decision-making (13 Tasks that fall under a specific Step (See Figure 1))",style = "font-family: 'arial'; font-si48pt",htmltools::tags$br()),
-              htmltools::p("DST = Decision Support Tool",style = "font-family: 'arial'; font-si48pt",htmltools::tags$br()),width=12)
+                htmltools::p("Phase = The discrete periods of rehabilitation after wildfire (1:-Emergency Stabilization Phase, 2:-Rehabilitation Phase, 3:-Restoration and Adaptation Phase",style = "font-family: 'arial'; font-size: 13pt",htmltools::tags$br()), 
+                htmltools::p("Step = Post-fire decision-making processes/goals (6 steps: 1: Assess, 2: Engage, 3: Plan, 4: Implement, 5: Monitor & Evaluate, 6: All)",style = "font-family: 'arial'; font-size: 13pt",htmltools::tags$br()),
+                htmltools::p("Tasks = Specific activities of postfire decision-making (13 Tasks that fall under a specific Step (See Figure 1))",style = "font-family: 'arial'; font-size: 13pt",htmltools::tags$br()),
+              htmltools::p("DST = Decision Support Tool",style = "font-family: 'arial'; font-size: 13pt",htmltools::tags$br()),width=12)
             ),
 
             shiny::column(width=12,
@@ -174,9 +174,9 @@ ui <- shinydashboard::dashboardPage(
             shiny::fluidRow(
               shiny::column(width=12,
                 htmltools::tags$br(), 
-                htmltools::p("We have compiled relevant map layers for the Blue mountains which might help to inform the use of some of these tools. Layers in the map include fire perimeters, slope, aspect, and elevation, land cover in late summer 2024, and guidance on likelihood of replanting success based on topography.", style = "font-family: 'arial'; font-si48pt"),
-                htmltools::p("Link to project website: ", htmltools::tags$a(href="https://environment.wsu.edu/post-fire-management/", target="_blank", "https://environment.wsu.edu/post-fire-management/"), style = "font-family: 'arial'; font-si48pt"), 
-                htmltools::p("Download ", htmltools::tags$a(href="https://environment.wsu.edu/post-fire-management/documents/2025/02/instructions-for-testing-interactive-map.pdf/", target="_blank", "instructions"), "to test the map and provide feedback.", style = "font-family: 'arial'; font-si48pt"),
+                htmltools::p("We have compiled relevant map layers for the Blue mountains which might help to inform the use of some of these tools. Layers in the map include fire perimeters, slope, aspect, and elevation, land cover in late summer 2024, and guidance on likelihood of replanting success based on topography.", style = "font-family: 'arial'; font-size: 13pt"),
+                htmltools::p("Link to project website: ", htmltools::tags$a(href="https://environment.wsu.edu/post-fire-management/", target="_blank", "https://environment.wsu.edu/post-fire-management/"), style = "font-family: 'arial'; font-size: 13pt"), 
+                htmltools::p("Download ", htmltools::tags$a(href="https://environment.wsu.edu/post-fire-management/documents/2025/02/instructions-for-testing-interactive-map.pdf/", target="_blank", "instructions"), "to test the map and provide feedback.", style = "font-family: 'arial'; font-size: 13pt"),
                 linebreaks(2),
                 shiny::htmlOutput("arcFrame"),
                 linebreaks(1),
@@ -215,12 +215,14 @@ ui <- shinydashboard::dashboardPage(
           shiny::fluidRow(
             shiny::column(width=9,
               shiny::titlePanel(htmltools::tags$strong("FireToolMenu: Tool selector")), 
-                htmltools::div(
-                htmltools::p("Explore various tools by using the drop down menus below. Select your Decision Phase and Decision Step to narrow down the eventual tools you might be interested in. When you select the tool, you can inspect the output to learn more about the tool. You can use the compass (see overview tab) to guide to the appropriate tool."),
-                htmltools::p("Note that some of the tools are classified two times, this is indicated by 'second application' after the tool name in the output."),
+              htmltools::div(
+                htmltools::p("Explore various tools by using the drop down menus below. Select your Decision Phase and Decision Step to narrow down the eventual tools you might be interested in. When you select the tool, you can inspect the output to learn more about the tool. You can use the compass (see overview tab on the left) to guide to the appropriate tool."),
+                htmltools::p("Note that some of the tools have two possible applications and can appear twice in the results, indicated by '(second application)' after the tool name in the output."),
                 htmltools::p("There are 76 unique tools and 28 tools have a secondary application (updated: Dec 2026)."),
+                # gap = space between paragraphs (increase to e.g. 1.5em or 2em for more room)
                 style = "font-family: Arial; font-size: 13pt; display: flex; flex-direction: column; justify-content: center; gap: 1em; min-height: 20vh;"
-              ),
+              )
+            ),
             
             shiny::column(width=3,
               htmltools::tags$img(src="FireToolMenu_logo1.png",width=200),title="", style = 'text-align:right;'), 
@@ -308,7 +310,7 @@ ui <- shinydashboard::dashboardPage(
                   htmltools::div(htmltools::p("Schuurman GW, Cole DN, Cravens AE, et al (2022) Navigating Ecological Transformation: Resist–Accept–Direct as a Path to a New Resource Management Paradigm. BioScience 72:16–29. ", htmltools::tags$a(href="https://doi.org/10.1093/biosci/biab067", "https://doi.org/10.1093/biosci/biab067", target="_blank")), style="margin-left: 40px"),
                   htmltools::div(htmltools::p("Cravens AE, Clifford KR, Knapp C, Travis WR (2025) The dynamic feasibility of resisting (R), accepting (A), or directing (D) ecological change. Conservation Biology 39:.", htmltools::tags$a(href="https://doi.org/10.1111/cobi.14331", "https://doi.org/10.1111/cobi.14331", target="_blank")), style="margin-left: 40px"),
                   htmltools::div(htmltools::p("Clifford et al., 2022, Responding to Ecological Transformation: Mental Models, External Constraints, and Manager Decision-Making, Bioscience", htmltools::tags$a(href="https://doi.org/10.1093/biosci/biab086", "https://doi.org/10.1093/biosci/biab086", target="_blank")), style="margin-left: 40px"),
-                  htmltools::div(htmltools::p("Davis KT, Wynecoop M, Rozance MA, et al (2024) Centering socioecological connections to collaboratively manage post‐fire vegetation shifts. Frontiers in Ecol & Environ 22:e2739.", htmltools::tags$a(href="https://doi.org/10.1002/fee.2739", "https://doi.org/10.1002/fee.2739", target="_blank")), style="margin-left: 40px"),style = "font-family: 'arial'; font-si24pt",
+                  htmltools::div(htmltools::p("Davis KT, Wynecoop M, Rozance MA, et al (2024) Centering socioecological connections to collaboratively manage post‐fire vegetation shifts. Frontiers in Ecol & Environ 22:e2739.", htmltools::tags$a(href="https://doi.org/10.1002/fee.2739", "https://doi.org/10.1002/fee.2739", target="_blank")), style="margin-left: 40px"),style = "font-family: 'arial'; font-size: 13pt",
                 width=12)
               ), 
             
@@ -372,15 +374,15 @@ ui <- shinydashboard::dashboardPage(
                         linebreaks(2),
                         htmltools::p(htmltools::tags$em("* Please click on the images to navigate to their respective websites"), style='text-align:right; color: gray'),
                         linebreaks(2),
-                        shinydashboard::box(status = 'warning',htmltools::tags$em("The conclusions and views presented in this work are those of the authors and should not be interpreted as representative of the views or policies of USGS, nor should any commercial products mentioned in the text be misinterpreted as being endorsed by USGS or NWCASC."),  style = "font-family: 'arial'; font-si24pt; border: 2px solid #ff6700;", width = 12), 
-                        style = "font-family: 'arial'; font-si24pt",width=12)
+                        shinydashboard::box(status = 'warning',htmltools::tags$em("The conclusions and views presented in this work are those of the authors and should not be interpreted as representative of the views or policies of USGS, nor should any commercial products mentioned in the text be misinterpreted as being endorsed by USGS or NWCASC."),  style = "font-family: 'arial'; font-size: 13pt; border: 2px solid #ff6700;", width = 12), 
+                        style = "font-family: 'arial'; font-size: 13pt",width=12)
               ),
 
             shiny::column(width=12,
               shinydashboard::box(solidHeader = TRUE,
                         collapsible = TRUE,
                         title = htmltools::div(class = 'box-title', htmltools::p('Acknowledgements')),
-                        htmltools::p("We thank the managers, along with community-based organization members and scientists, who contributed to this study. Collaborators include: Malheur National Forest, Umatilla National Forest, Washington Dept of Natural Resources, Oregon Department of Forestry, Sustainable Northwest, Blue Mountains Forest Partners, Northern Blues Restoration Partnership, and Wallowa Resources. Funding was provided by the Northwest Climate Adaptation Science Center (NW CASC) (grant and cooperative agreement number UWSC14074), administered by the US Geological Survey. The conclusions and views presented in this work are those of the authors and should not be interpreted as representative of the views or policies of USGS, nor should any commercial products mentioned in the text be misinterpreted as being endorsed by USGS or NWCASC. The research was also funded by the USDA NIFA McIntire Stennis project (1019284)."),style = "font-family: 'arial'; font-si24pt",htmltools::tags$br(),width=12)
+                        htmltools::p("We thank the managers, along with community-based organization members and scientists, who contributed to this study. Collaborators include: Malheur National Forest, Umatilla National Forest, Washington Dept of Natural Resources, Oregon Department of Forestry, Sustainable Northwest, Blue Mountains Forest Partners, Northern Blues Restoration Partnership, and Wallowa Resources. Funding was provided by the Northwest Climate Adaptation Science Center (NW CASC) (grant and cooperative agreement number UWSC14074), administered by the US Geological Survey. The conclusions and views presented in this work are those of the authors and should not be interpreted as representative of the views or policies of USGS, nor should any commercial products mentioned in the text be misinterpreted as being endorsed by USGS or NWCASC. The research was also funded by the USDA NIFA McIntire Stennis project (1019284)."),style = "font-family: 'arial'; font-size: 13pt",htmltools::tags$br(),width=12)
             )
         
           ) # FLUIDROW
@@ -420,25 +422,25 @@ ui <- shinydashboard::dashboardPage(
                               htmltools::p(linebreaks(2)),
                               htmltools::p("Contact us if you have a new tool that should be included into the FireToolMenu."),
                               htmltools::p("Send an email to:", htmltools::tags$a(href="mailto:arjan.meddens@wsu.edu", target="_blank", "arjan.meddens@wsu.edu"),  "or",  htmltools::tags$a(href="mailto:m.steen-adams@wsu.edu", target="_blank", "m.steen-adams@wsu.edu")),
-                              style = "font-family: 'arial'; font-si24pt",width=12)
+                              style = "font-family: 'arial'; font-size: 13pt",width=12)
                     ),
                 shiny::column(width=12,
                   shinydashboard::box(solidHeader = TRUE,
                                       collapsible = TRUE,
                                       title = htmltools::div(class = 'box-title', htmltools::p('Academic Team (WSU)')),
                                       htmltools::p("Principal Investigators:"),
-                                      htmltools::p("- Michelle Steen-Adams,", htmltools::tags$a(href="m.steen-adams@wsu.edu", target="_blank","m.steen-adams@wsu.edu")),
-                                      htmltools::p("- Arjan Meddens,",  htmltools::tags$a(href="arjan.meddens@wsu.edu", target="_blank","arjan.meddens@wsu.edu")),
+                                      htmltools::p("- Michelle Steen-Adams,", htmltools::tags$a(href="mailto:m.steen-adams@wsu.edu", target="_blank","m.steen-adams@wsu.edu")),
+                                      htmltools::p("- Arjan Meddens,",  htmltools::tags$a(href="mailto:arjan.meddens@wsu.edu", target="_blank","arjan.meddens@wsu.edu")),
                                       htmltools::p(linebreaks(2)),
                                       htmltools::p("Co-Investigators"),
-                                      htmltools::p("- Amanda Stahl,", htmltools::tags$a(href="atstahl@wsu.edu", target="_blank","atstahl@wsu.edu")),
-                                      htmltools::p("- Robert Andrus,", htmltools::tags$a(href="robert.andrus@wsu.edu",target="_blank","robert.andrus@wsu.edu")),
+                                      htmltools::p("- Amanda Stahl,", htmltools::tags$a(href="mailto:atstahl@wsu.edu", target="_blank","atstahl@wsu.edu")),
+                                      htmltools::p("- Robert Andrus,", htmltools::tags$a(href="mailto:robert.andrus@wsu.edu",target="_blank","robert.andrus@wsu.edu")),
                                       htmltools::p(linebreaks(2)),
                                       htmltools::p("Researchers"),
-                                      htmltools::p("- Joe Celebrezze,", htmltools::tags$a(href="joseph.celebrezze@wsu.edu", target="_blank", "joseph.celebrezze@wsu.edu")),
-                                      htmltools::p("- Madeline Franz,", htmltools::tags$a(href="madeline.franz@wsu.edu", target="_blank", "madeline.franz@wsu.edu")),
-                                      htmltools::p("- Abhinav Shrestha,", htmltools::tags$a(href="abhinav.shrestha96@gmail.com", target="_blank", "abhinav.shrestha96@gmail.com"))
-                                      ,style = "font-family: 'arial'; font-si24pt",width=12)
+                                      htmltools::p("- Joe Celebrezze,", htmltools::tags$a(href="mailto:joseph.celebrezze@wsu.edu", target="_blank", "joseph.celebrezze@wsu.edu")),
+                                      htmltools::p("- Madeline Franz,", htmltools::tags$a(href="mailto:madeline.franz@wsu.edu", target="_blank", "madeline.franz@wsu.edu")),
+                                      htmltools::p("- Abhinav Shrestha,", htmltools::tags$a(href="mailto:abhinav.shrestha96@gmail.com", target="_blank", "abhinav.shrestha96@gmail.com"))
+                                      ,style = "font-family: 'arial'; font-size: 13pt",width=12)
                   )
                     
               ), 

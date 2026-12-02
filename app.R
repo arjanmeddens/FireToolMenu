@@ -215,13 +215,12 @@ ui <- shinydashboard::dashboardPage(
           shiny::fluidRow(
             shiny::column(width=9,
               shiny::titlePanel(htmltools::tags$strong("FireToolMenu: Tool selector")), 
-              htmltools::p("Explore various tools by using the drop down menus below. Select your Decision Phase and Decision Step to narrow down the eventual tools you might be interested in. When you select the tool, you can inspect the output to learn more about the tool. You can use the compass (see overview tab on the left) to guide to the appropriate tool.",
-                           htmltools::tags$br(),htmltools::tags$br(),
-                           "Note that some of the tools have two possible applications and can appear twice in the results, indicated by '(second application)' after the tool name in the output.", 
-                           htmltools::tags$br(),htmltools::tags$br(),
-                           "There are 76 unique tools and 28 tools have a secondary application (updated: Dec 2026).",
-                           style = "font-family: Arial; font-size: 13pt; display: flex; justify-content: center; align-items: center; min-height: 20vh;")
-            ),
+                htmltools::div(
+                htmltools::p("Explore various tools by using the drop down menus below. Select your Decision Phase and Decision Step to narrow down the eventual tools you might be interested in. When you select the tool, you can inspect the output to learn more about the tool. You can use the compass (see overview tab) to guide to the appropriate tool."),
+                htmltools::p("Note that some of the tools are classified two times, this is indicated by 'second application' after the tool name in the output."),
+                htmltools::p("There are 76 unique tools and 28 tools have a secondary application (updated: Dec 2026)."),
+                style = "font-family: Arial; font-size: 13pt; display: flex; flex-direction: column; justify-content: center; gap: 1em; min-height: 20vh;"
+              ),
             
             shiny::column(width=3,
               htmltools::tags$img(src="FireToolMenu_logo1.png",width=200),title="", style = 'text-align:right;'), 

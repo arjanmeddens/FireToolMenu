@@ -23,7 +23,6 @@ options(repos = c(CRAN = "https://cloud.r-project.org/"))
 # library(shinydashboard)
 # library(shinyWidgets)
 # library(shiny)
-
 #require(shinydashboard)
 
 # Define list of required packages:
@@ -42,7 +41,7 @@ linebreaks <- function(n){htmltools::HTML(strrep(htmltools::tags$br(), n))}
 
 # LOAD DATA:
 # Load tool table
-table_dst = read.csv("DST_table_v7.csv") # update Aug 5 2026
+table_dst = read.csv("DST_table_v8.csv") # update Dec 2 2026
 #names(table_dst)
 #dim(table_dst)
 phase  = levels(factor(table_dst[,9]))
@@ -121,7 +120,8 @@ ui <- shinydashboard::dashboardPage(
           
           shiny::fluidRow(
             shiny::column(width=9, 
-              shiny::titlePanel(htmltools::tags$strong("FireToolMenu: Overview")), htmltools::p("This site will enable you to explore different post-fire management tools. See the 'Menu of Tools' tab to explore various post-fire management tools.",style = "font-family: 'arial'; font-si48pt; display: flex;",htmltools::tags$br())),
+              shiny::titlePanel(htmltools::tags$strong("FireToolMenu: Overview")), htmltools::p("This site will enable you to explore different post-fire management tools. See the 'Menu of Tools' tab to explore various post-fire management tools.",
+                        style = "font-family: Arial; font-size: 13pt; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: left; min-height: 20vh;",htmltools::tags$br())),
             shiny::column(width=3,
               htmltools::tags$img(src="FireToolMenu_logo1.png",width=200),alt="Logo for Fire Tool Menu")
           ),
@@ -184,7 +184,7 @@ ui <- shinydashboard::dashboardPage(
               )
             ), # FLUIDROW  
         linebreaks(2),
-        htmltools::p("Last updated: Aug, 2025")
+        htmltools::p("Last updated: Dec, 2026")
             
            
           ,width=12) # box width
@@ -206,12 +206,21 @@ ui <- shinydashboard::dashboardPage(
             border: 1px solid lightgrey;
             padding: 8px;
            }
+           td.dt-wrap {
+            white-space: normal !important;
+            word-break: break-word;
+           }
             </style>'),htmltools::tags$br(),
           
           shiny::fluidRow(
             shiny::column(width=9,
               shiny::titlePanel(htmltools::tags$strong("FireToolMenu: Tool selector")), 
-              htmltools::p("Explore various tools by using the drop down menus below. Select your Desicion Phase and Desicion Step to narrow down the eventual tools you might be interested in. When you select the tool, you can inspect the output to learn more about the tool. You can use the compass on the right to guide to the appropriate tool.", style = "font-family: 'arial'; font-si24pt; display: flex; justify-content: center; align-items: center; height: 20vh;")
+              htmltools::p("Explore various tools by using the drop down menus below. Select your Desicion Phase and Desicion Step to narrow down the eventual tools you might be interested in. When you select the tool, you can inspect the output to learn more about the tool. You can use the compass (see overview tab on the left) to guide to the appropriate tool.",
+                           htmltools::tags$br(),htmltools::tags$br(),
+                           "Note that some of the tools have two possible applications and can appear twice in the results, indicated by '(second application)' after the tool name in the output.", 
+                           htmltools::tags$br(),htmltools::tags$br(),
+                           "There are 76 unique tools and 28 tools have a secondary application (updated: Dec 2026).",
+                           style = "font-family: Arial; font-size: 13pt; display: flex; justify-content: center; align-items: center; min-height: 20vh;")
             ),
             
             shiny::column(width=3,
@@ -706,11 +715,36 @@ server <- function(input, output, session) {
   })
 
   output$toolTable <- DT::renderDT({
-      DT::datatable(get_SelectedToolTable(), 
-                    extensions = c("FixedColumns","FixedHeader"), # Enables fixed header and column (https://stackoverflow.com/questions/69835894/workaround-for-issues-with-freezing-header-in-dtdatatable-in-r-shiny)
-                    rownames = FALSE, 
-                    options = list(scrollX = T, scrollY = T, fixedHeader = T, fixedColumns = list(leftColumns = 1)))
-      })
+    df <- get_SelectedToolTable()
+    
+    # Find the website and description columns by name (case-insensitive)
+    web_col  <- grep("web|url|link", names(df), ignore.case = TRUE)[1]
+    desc_col <- grep("desc",         names(df), ignore.case = TRUE)[1]
+    
+    # Turn URLs into a short clickable "Link"; leave non-URL text as-is
+    if (!is.na(web_col)) {
+      urls <- as.character(df[[web_col]])
+      is_url <- !is.na(urls) & grepl("^https?://", trimws(urls))
+      urls[is_url] <- paste0('<a href="', trimws(urls[is_url]), '" target="_blank">Link</a>')
+      df[[web_col]] <- urls
+    }
+    
+    # Column widths (DataTables counts from 0; rownames = FALSE so subtract 1)
+    col_defs <- list(list(targets = "_all", className = "dt-wrap"))
+    if (!is.na(web_col))  col_defs <- c(col_defs, list(list(width = "70px",  targets = web_col - 1)))
+    if (!is.na(desc_col)) col_defs <- c(col_defs, list(list(width = "600px", targets = desc_col - 1)))
+    
+    DT::datatable(df,
+                  escape = FALSE,   # lets the <a> links render
+                  extensions = c("FixedColumns","FixedHeader"),
+                  rownames = FALSE,
+                  options = list(autoWidth = TRUE,   # required for widths to apply
+                                 scrollX = TRUE,
+                                 scrollY = TRUE,
+                                 fixedHeader = TRUE,
+                                 fixedColumns = list(leftColumns = 1),
+                                 columnDefs = col_defs))
+  })
 
     output$downloadTable <- shiny::downloadHandler(
       filename = function() {

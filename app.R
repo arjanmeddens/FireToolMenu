@@ -145,7 +145,7 @@ ui <- shinydashboard::dashboardPage(
             shiny::column(width=12,
               shinydashboard::box(title = htmltools::div(class = 'box-title', htmltools::p('Definitions')),
                 htmltools::p("Phase = The discrete periods of rehabilitation after wildfire (1:-Emergency Stabilization Phase, 2:-Rehabilitation Phase, 3:-Restoration and Adaptation Phase",style = "font-family: 'arial'; font-si48pt",htmltools::tags$br()), 
-                htmltools::p("Step = Post-fire descision-making processes/goals (6 steps: 1: Assess, 2: Engage, 3: Plan, 4: Implement, 5: Monitor & Evaluate, 6: All)",style = "font-family: 'arial'; font-si48pt",htmltools::tags$br()),
+                htmltools::p("Step = Post-fire decision-making processes/goals (6 steps: 1: Assess, 2: Engage, 3: Plan, 4: Implement, 5: Monitor & Evaluate, 6: All)",style = "font-family: 'arial'; font-si48pt",htmltools::tags$br()),
                 htmltools::p("Tasks = Specific activities of postfire decision-making (13 Tasks that fall under a specific Step (See Figure 1))",style = "font-family: 'arial'; font-si48pt",htmltools::tags$br()),
               htmltools::p("DST = Decision Support Tool",style = "font-family: 'arial'; font-si48pt",htmltools::tags$br()),width=12)
             ),
@@ -215,7 +215,7 @@ ui <- shinydashboard::dashboardPage(
           shiny::fluidRow(
             shiny::column(width=9,
               shiny::titlePanel(htmltools::tags$strong("FireToolMenu: Tool selector")), 
-              htmltools::p("Explore various tools by using the drop down menus below. Select your Desicion Phase and Desicion Step to narrow down the eventual tools you might be interested in. When you select the tool, you can inspect the output to learn more about the tool. You can use the compass (see overview tab on the left) to guide to the appropriate tool.",
+              htmltools::p("Explore various tools by using the drop down menus below. Select your Decision Phase and Decision Step to narrow down the eventual tools you might be interested in. When you select the tool, you can inspect the output to learn more about the tool. You can use the compass (see overview tab on the left) to guide to the appropriate tool.",
                            htmltools::tags$br(),htmltools::tags$br(),
                            "Note that some of the tools have two possible applications and can appear twice in the results, indicated by '(second application)' after the tool name in the output.", 
                            htmltools::tags$br(),htmltools::tags$br(),
@@ -234,7 +234,7 @@ ui <- shinydashboard::dashboardPage(
               style = "font-family: 'arial'; font-size: 18pt;",
               shiny::fluidRow(
                 shiny::column(width=3,
-                  pickerInput("dropdown1", h3("Phase (Select your descision phase):"), choices = phase, multiple = T), #-- PHASE --#
+                  pickerInput("dropdown1", h3("Phase (Select your decision phase):"), choices = phase, multiple = T), #-- PHASE --#
                   htmltools::p(linebreaks(3))),
                 shiny::column(width=3,
                   uiOutput("dropdown2"), #-- STEP --#
@@ -674,8 +674,8 @@ server <- function(input, output, session) {
   
   ## Reactive Dropdown 2 # STEP 
   output$dropdown2 <- renderUI({
-    pickerInput("dropdown2", h3("Step (Select your descision Step):"), choices = values.func2(), multiple = T, options = pickerOptions(
-    actionsBox = TRUE,title = "Please select a Descision Step"))
+    pickerInput("dropdown2", h3("Step (Select your decision Step):"), choices = values.func2(), multiple = T, options = pickerOptions(
+    actionsBox = TRUE,title = "Please select a Decision Step"))
   })
      
   ## Reactive Dropdown 3 # TOOL
